@@ -1,0 +1,70 @@
+generator client {
+  provider = "prisma-client-js"
+}
+
+datasource db {
+  provider = "postgresql"
+  url      = env("DATABASE_URL")
+}
+
+model User {
+  id        String    @id @default(cuid())
+  name      String
+  email     String    @unique
+  password  String
+  createdAt DateTime  @default(now())
+  updatedAt DateTime  @updatedAt
+  datasets  Dataset[]
+}
+
+model Dataset {
+  id              String           @id @default(cuid())
+  userId          String
+  originalName    String
+  storedName      String           @unique
+  storagePath     String
+  format          String           @default("csv")
+  mimeType        String           @default("text/csv")
+  size            Int
+  rowCount        Int
+  columnCount     Int
+  columns         String[]
+  preview         Json
+  worksheetNames  String[]
+  worksheetName   String?
+  status          String           @default("ready")
+  createdAt       DateTime         @default(now())
+  updatedAt       DateTime         @updatedAt
+  user            User             @relation(fields: [userId], references: [id], onDelete: Cascade)
+  cleanedVersions CleanedVersion[]
+
+  @@index([userId, createdAt])
+}
+
+model CleanedVersion {
+  id                    String   @id @default(cuid())
+  datasetId             String
+  originalName          String
+  storedName            String
+  storagePath           String
+  format                String
+  mimeType              String   @default("text/csv")
+  size                  Int
+  rowCount              Int
+  columnCount           Int
+  columns               String[]
+  preview               Json
+  worksheetNames        String[]
+  worksheetName         String?
+  operations            Json
+  operationType         String   @default("missing-values")
+  duplicateDetails      Json?
+  typeCorrectionDetails Json?
+  outlierDetails        Json?
+  transformationDetails Json?
+  createdAt             DateTime @default(now())
+  updatedAt             DateTime @updatedAt
+  dataset               Dataset  @relation(fields: [datasetId], references: [id], onDelete: Cascade)
+
+  @@index([datasetId, createdAt])
+}

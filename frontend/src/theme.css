@@ -1,0 +1,111 @@
+/* Global InsightFlow emerald theme and form-control contract. */
+:root {
+  --bg: #071A13;
+  --sidebar: #0B2118;
+  --navbar: #0D2018;
+  --card: #10291F;
+  --surface: #10291F;
+  --surface-soft: #143527;
+  --glass: rgba(13, 32, 24, .94);
+  --glass-strong: #0B2118;
+  --heading: #ECFDF5;
+  --text: #A7BFB0;
+  --muted: #A7BFB0;
+  --border: #1F4534;
+  --border-strong: #1F4534;
+  --shadow: rgba(0, 0, 0, .38);
+  --accent: #16A34A;
+  --accent-pink: #22C55E;
+  --accent-soft: rgba(22, 163, 74, .16);
+  --toggle-active: #143527;
+  --success: #22C55E;
+  --error: #EF4444;
+  --dropdown-selected: #7F2525;
+  --dropdown-hover: #EF4444;
+  color-scheme: dark;
+}
+
+:root[data-theme='light'] {
+  --bg: #F1FAF4;
+  --sidebar: #E5F4EA;
+  --navbar: #F7FCF8;
+  --card: #FFFFFF;
+  --surface: #FFFFFF;
+  --surface-soft: #EAF7EE;
+  --glass: rgba(255, 255, 255, .92);
+  --glass-strong: #FFFFFF;
+  --heading: #0B2118;
+  --text: #335C46;
+  --muted: #5D7A67;
+  --border: #C7E1D0;
+  --border-strong: #A9CDB5;
+  --shadow: rgba(18, 74, 42, .13);
+  --accent: #16A34A;
+  --accent-pink: #15803D;
+  --accent-soft: rgba(22, 163, 74, .1);
+  --toggle-active: #D9F2E0;
+  --success: #16A34A;
+  --error: #DC2626;
+  color-scheme: light;
+}
+
+body { background: var(--bg); color: var(--text); }
+button, input, textarea { color: var(--heading); }
+input, textarea { border-color: var(--border); background: var(--surface); }
+input:focus, textarea:focus { border-color: var(--accent); box-shadow: 0 0 0 3px var(--accent-soft); outline: none; }
+
+/* Native selects retain browser keyboard/accessibility behavior while making
+   both the closed control and the OS option list readable. */
+select {
+  min-height: 42px;
+  border: 1px solid var(--border) !important;
+  border-radius: 10px;
+  background-color: var(--surface-soft) !important;
+  color: var(--heading) !important;
+  color-scheme: dark;
+  font: inherit;
+}
+select:focus { border-color: var(--accent) !important; box-shadow: 0 0 0 3px var(--accent-soft); outline: none; }
+select:disabled { color: var(--muted) !important; opacity: .65; }
+select option { background: #10291F; color: #ECFDF5; padding: 10px 12px; }
+select option:checked { background: #7F2525 linear-gradient(#7F2525, #7F2525); color: #FFFFFF; }
+select option:hover, select option:focus { background: #EF4444 linear-gradient(#EF4444, #EF4444); color: #FFFFFF; }
+:root[data-theme='light'] select { color-scheme: light; background-color: var(--surface) !important; color: var(--heading) !important; }
+:root[data-theme='light'] select option { background: #FFFFFF; color: #0B2118; }
+:root[data-theme='light'] select option:checked { background: #7F2525 linear-gradient(#7F2525, #7F2525); color: #FFFFFF; }
+
+/* Direct color literals in the original presentation layer are normalized
+   here so the landing, auth, dashboard, and modal surfaces share one system. */
+.button-primary { background: linear-gradient(110deg, #16A34A, #22C55E 55%, #86EFAC) !important; box-shadow: 0 12px 28px rgba(22, 163, 74, .26) !important; }
+.button-primary:hover { box-shadow: 0 16px 34px rgba(22, 163, 74, .38) !important; }
+.user-chip span { background: linear-gradient(135deg, #16A34A, #22C55E) !important; }
+.brand-lockup img { box-shadow: 0 0 18px rgba(34, 197, 94, .3) !important; }
+.welcome-screen { background: #071A13 !important; }
+.welcome-grid { background-image: linear-gradient(rgba(134, 239, 172, .1) 1px, transparent 1px), linear-gradient(90deg, rgba(134, 239, 172, .1) 1px, transparent 1px) !important; }
+.welcome-screen::before { background: radial-gradient(circle at 50% 45%, rgba(22, 163, 74, .2), transparent 27%), radial-gradient(circle at 18% 18%, rgba(34, 197, 94, .16), transparent 28%), radial-gradient(circle at 89% 85%, rgba(134, 239, 172, .11), transparent 27%) !important; }
+.aurora-one { background: #16A34A !important; }
+.aurora-two { background: #22C55E !important; }
+.logo-halo { background: rgba(22, 163, 74, .4) !important; }
+.welcome-eyebrow, .eyebrow, .section-label { color: var(--muted) !important; }
+.live-dot { background: #22C55E !important; box-shadow: 0 0 13px #86EFAC !important; }
+.enter-prompt .icon { color: #86EFAC !important; }
+.auth-brand-panel { background: #0B2118 !important; }
+.auth-brand-panel::before { background: radial-gradient(circle at 72% 36%, rgba(22, 163, 74, .34), transparent 25%), radial-gradient(circle at 20% 86%, rgba(34, 197, 94, .16), transparent 35%) !important; }
+.auth-panel-copy h1 em { color: #86EFAC !important; }
+.auth-quote > span { color: #22C55E !important; }
+.cta-section { background: linear-gradient(115deg, var(--card), rgba(22, 163, 74, .1)) !important; }
+.cta-glow { background: #16A34A !important; }
+.next-action-card, .priority-panel, .kpi-card.kpi-featured { background: linear-gradient(145deg, var(--card), rgba(22, 163, 74, .12)) !important; }
+.mini-signal.purple, .mini-signal.pink, .mini-signal.blue { color: #86EFAC !important; background: rgba(34, 197, 94, .13) !important; }
+.legend-purple, .legend-pink { background: #22C55E !important; }
+.priority-icon, .float-icon, .auth-mark { color: #86EFAC !important; background: var(--accent-soft) !important; }
+.visual-orbit { border-color: rgba(134, 239, 172, .22) !important; }
+.orbit-b { border-color: rgba(34, 197, 94, .2) !important; }
+.dashboard-sidebar { background: var(--sidebar) !important; }
+.dashboard-topbar { background: var(--navbar); }
+.dashboard-nav button.active { border-color: rgba(34, 197, 94, .35) !important; background: linear-gradient(90deg, var(--accent-soft), transparent) !important; box-shadow: inset 2px 0 0 var(--accent) !important; }
+.dashboard-nav button:hover { background: rgba(34, 197, 94, .1) !important; }
+.dashboard-data-note .icon, .module-placeholder-icon { color: var(--accent-pink) !important; }
+.module-placeholder { background: var(--card) !important; }
+.dataset-notice-error, .form-error { color: #FCA5A5 !important; background: rgba(239, 68, 68, .1) !important; border-color: rgba(239, 68, 68, .35) !important; }
+.dataset-notice-success { color: #86EFAC !important; background: rgba(34, 197, 94, .1) !important; border-color: rgba(34, 197, 94, .3) !important; }
